@@ -49,7 +49,7 @@ After this lecture you can:
 
 ::: incremental
 -   **Explain** the FAIR principles and give examples of how SIB/ELIXIR resources implement them
--   **Argue** why FAIR, well-annotated data is a prerequisite for useful AI models
+-   **Argue** why FAIR, well-annotated data is a prerequisite for reusing data and building useful AI models
 -   **Describe** the main building blocks of a reproducible analysis (code, environment, workflow, data)
 -   **Explain** what an LLM, an agent and an MCP server are, and how they connect to databases
 -   **Assess** opportunities and risks of using AI to write code and interpret results
@@ -166,6 +166,7 @@ Tagline: "Data scientists for life". Figures: ~700 members from 28 institutional
 -   Intergovernmental organisation, since **2013**
 -   **Nodes** in 20+ countries + EMBL-EBI; **SIB is the Swiss node**
 -   Selects **Core Data Resources** with long-term value
+-   Played an important role in the foundation of the **FAIR principles**
 
 ::: aside
 ELIXIR Scientific Programme 2019–2023, *F1000Research* (2019) · [elixir-europe.org](https://elixir-europe.org)
@@ -400,19 +401,6 @@ Screenshot: p53 in AlphaFold DB, linked to UniProt P04637 and 321 experimental P
 
 : {tbl-colwidths="[20,80]"}
 
-## Garbage in, garbage out
-
-::: incremental
--   **Annotation errors propagate**: automatic annotation based on wrongly annotated entries
--   **Data leakage**: homologous proteins in training *and* test set → overly optimistic performance
--   **Missing metadata**: batch, protocol, tissue unknown → models learn the wrong signal
-:::
-
-. . .
-
--   Curated resources with **evidence codes** (e.g. Swiss-Prot) are especially valuable for AI
-
-
 ## Question
 
 ![](img/qr_vevox.svg){fig-align="center" height="480"}
@@ -447,19 +435,21 @@ Degregori et al. (2026) *iMeta* e70192, [doi.org/10.1002/imt2.70192](https://doi
 
 # Reproducible analyses
 
-## Reproducibility crisis?
+## Reproducibility/reusability in bioinformatics
 
 ::: incremental
--   Survey of 1,576 researchers: **>70%** failed to reproduce someone else's experiment, **>50%** failed to reproduce their *own*
--   Bioinformatics is no exception: **85.5%** of public human microbiome samples cannot be reused without contacting the authors
+-   Tier 1: Being able to find and access data
+-   Tier 2: Reproducing analyses
+-   Tier 3: Reusing analyses
+-   If **85.5%** of public human microbiome samples cannot be reused without contacting the authors, what about their analyses? 
 -   Computational analyses *should* be the easiest to reproduce — same data, same code, same result?
 :::
 
 ::: aside
-Baker (2016) *Nature* 533:452–454; Ioannidis et al. (2009) *Nat Genet* 41:149–155; Degregori et al. (2026) *iMeta* e70192
+Degregori et al. (2026) *iMeta* e70192
 :::
 
-## Reusability is even better
+## Reusable analyses: reproducibility vs reusability
 
 -   *Reproducibility:* results should be achieved again with a high degree of reliability when the analysis is replicated
 -   *Reusability:* the extent to which existing digital objects can be used for other purposes than their initial purpose
@@ -474,12 +464,19 @@ Reproducible analyses let others **verify** your work. Reusable analyses let oth
 
 ::: columns
 ::: {.column width="60%"}
-::: incremental
+
 -   Short term goal: get your results ASAP
 -   Mid term goal: publish
 -   Long term goal: re-use and stand on the shoulders of giants!
--   **Most important collaborator: yourself in 6 months**
-:::
+
+. . .
+
+We humans are particulaly bad at committing ourselves to long-term goals - so we focus on the short term only .. 
+
+::: {.callout-tip}
+**Most important collaborator: yourself in 6 months**
+::: 
+
 :::
 
 ::: {.column width="40%"}
@@ -488,36 +485,6 @@ Reproducible analyses let others **verify** your work. Reusable analyses let oth
 :::
 
 ------------------------------------------------------------------------
-
-::: columns
-::: {.column width="50%"}
-### Software
-
--   Developed continuously
--   Developed by teams
--   Developed for others
--   Data is input
--   Defined interface
--   Extensive testing
--   **Reusability is enforced**
-:::
-
-::: {.column width="50%"}
-### Data analysis
-
--   Developed 'once'
--   Usually single researcher
--   Developer = user
--   Developed for single dataset
--   Users interact with code
--   Mistakes can go undetected
--   **Reusability is a choice**
-:::
-:::
-
-::: aside
-Slide from: Roland Krause, ELIXIR-LU
-:::
 
 ## Five pillars of reproducible research
 
@@ -631,13 +598,12 @@ Vevox Q12–Q13: how do you use AI tools for coding; do you check AI-generated c
 
 ## How AI is changing our work
 
-::: incremental
+
 -   **Writing code**: autocompletion, chat assistants, **coding agents** that edit and run whole projects
 -   **Exploring data**: "plot the PCA and colour by batch" in natural language
 -   **Querying databases**: natural language → SPARQL/SQL/API calls (e.g. chat.expasy.org)
 -   **Interpreting results**: summarising gene lists, literature, pathways
 -   **Learning**: explaining code, error messages, concepts
-:::
 
 . . .
 
@@ -647,12 +613,11 @@ To use these tools responsibly, you need to know **what they are**: an **LLM**, 
 
 ::: columns
 ::: {.column width="55%"}
-::: incremental
 -   A neural network trained to **predict the next token** (≈ word piece) given the text so far
 -   Trained on enormous amounts of text: books, web pages, code, scientific papers
 -   Generates text by repeatedly **sampling** the next token
 -   Examples: GPT, Claude, Gemini, Mistral, Llama, Qwen
-:::
+
 :::
 
 ::: {.column width="45%"}
@@ -675,21 +640,7 @@ To use these tools responsibly, you need to know **what they are**: an **LLM**, 
 Key intuition: an LLM produces the most plausible continuation, not the true one. Sampling explains why the same prompt can give different answers.
 :::
 
-## From autocomplete to assistant to agent
-
-| Era | Technique | Behaviour |
-|-------------|--------------------------------|--------------------------------|
-| **Pre-training** (2018–2022) | Self-supervised next-token prediction on huge corpora | Advanced autocomplete |
-| **Alignment** (2022–2023) | Fine-tuning on instructions + human feedback (RLHF) | Helpful conversational assistant (ChatGPT, Nov 2022) |
-| **Tool use** (2023–now) | Function calling, agentic fine-tuning | Writes code and **calls tools** when it hits a limitation |
-
-: {tbl-colwidths="[22,40,38]"}
-
-::: aside
-Adapted from V. Emonet, *Coding agents for biodata exploration*, SIB, [sib-swiss/llm-biodata-training](https://github.com/sib-swiss/llm-biodata-training)
-:::
-
-## What an LLM is (not)
+## An LLM is .. 
 
 ::: columns
 ::: {.column width="50%"}
@@ -764,15 +715,12 @@ More power means more capability **and** more risk.
 
 ## How does an agent talk to a database?
 
-::: incremental
--   Every tool used to need custom glue code for every AI application
 -   **MCP — Model Context Protocol** (2024): an open standard to connect LLM applications to tools and data
 -   Think of it as a **"USB-C port for AI"**: write a server once, use it from any client
 -   An MCP server exposes:
     -   **tools**: typed functions the LLM can call, e.g. `uniprot_search(query, organism)`
     -   **resources**: data to read, e.g. a UniProt entry
     -   **prompts**: reusable templates
-:::
 
 ::: aside
 [modelcontextprotocol.io](https://modelcontextprotocol.io)
@@ -855,16 +803,13 @@ Vevox Q14–Q15: what is an agent; what does an MCP server do.
 
 ## Risks to rigour and understanding
 
-::: incremental
 -   **Plausible but wrong**: code runs, output looks reasonable, analysis is wrong
 -   **Hallucinations**: non-existent functions, parameters, packages, references, gene functions
-    -   attackers register hallucinated package names (*"slopsquatting"*)
 -   **Supply chain**: malicious MCP servers or skills can steal credentials, like any pip/npm package
 -   **Hidden decisions**: defaults for normalisation, filtering, statistics you never chose
 -   **Non-determinism**: same prompt, different code; models change over time
 -   **Privacy**: uploading patient data to a cloud service
 -   **Deskilling**: you can't review what you don't understand
-:::
 
 ## Human-directed vs. blind trust
 
@@ -916,22 +861,6 @@ cat("Found", length(de_genes), "differentially expressed genes\n")
 Ask Vevox Q16 first, then reveal. With 20,000 genes and p < 0.05 you expect ~1,000 false positives by chance alone. Tested on simulated data with NO true differences (2,000 genes, 3 vs 3 samples): the code happily reports 69 "DE genes". Proper tools: DESeq2, edgeR, limma-voom, with adjusted p-values (p.adjust / padj).
 :::
 
-## Feeling productive ≠ being productive
-
--   Randomised trial with experienced open-source developers (2025):
-    -   with AI tools they were **19% slower**
-    -   but *believed* they were **~20% faster**
--   Today's tools are better and the evidence keeps changing, but the lesson stays:
-
-. . .
-
-::: {.callout-important}
-Our **perception** of AI's help is not reliable. **Verify** — just like you verify a lab result.
-:::
-
-::: aside
-Becker et al. (2025) METR, arXiv:2507.09089
-:::
 
 ## Working with agents: do's and don'ts
 
@@ -975,7 +904,7 @@ Adapted from V. Emonet, [sib-swiss/llm-biodata-training](https://github.com/sib-
 European Commission (2024) *Living guidelines on the responsible use of generative AI in research*
 :::
 
-## FAIR + reproducibility make AI safer
+## FAIR + reproducibility & trustworthy use of AI
 
 -   AI agents work best with **well-documented APIs, standard formats and ontologies** → FAIR
 -   AI-written code is easier to trust inside **version control, tests, containers and workflows** → reproducibility
@@ -1019,12 +948,10 @@ Bioinformatics core competencies: Mulder et al. (2018) *PLoS Comput Biol* 14(2):
 
 ## Learning in the age of AI
 
-::: incremental
 -   AI can be an excellent **tutor**: explain code, error messages, concepts
 -   But **learning requires effort**: if AI does the thinking, you don't learn
 -   Use AI to **understand faster**, not to **skip understanding**
--   Rule of thumb: *could you explain and defend this code to a reviewer?*
-:::
+-   Rule of thumb: *could you explain and defend this code to someone else?*
 
 ## Training: SIB and ELIXIR
 
@@ -1055,10 +982,6 @@ Bioinformatics core competencies: Mulder et al. (2018) *PLoS Comput Biol* 14(2):
 -   Openly licensed, versioned, with a DOI
 -   Described with metadata (Bioschemas) → findable via TeSS
 -   Reusable by other trainers: adapt, improve, contribute back
-
-. . .
-
--   Example: [reproducible-analysis-training](https://sib-swiss.github.io/reproducible-analysis-training): Quarto, GitHub, Zenodo DOI
 :::
 
 ::: {.column width="50%"}
