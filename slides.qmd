@@ -1020,7 +1020,7 @@ Vevox Q17–Q18: open word cloud on skills, and the end-of-lecture check (repeat
 ::: columns
 ::: {.column width="60%"}
 -   Questions?
--   Slides: *add link*
+-   Slides: [geertvangeest.github.io/lecture-uzh-compbio/](https://geertvangeest.github.io/lecture-uzh-compbio/)
 -   SIB Training: [sib.swiss/training](https://www.sib.swiss/training)
 -   ELIXIR: [elixir-europe.org](https://elixir-europe.org)
 :::
